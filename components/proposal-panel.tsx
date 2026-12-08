@@ -92,8 +92,29 @@ export function ProposalPanel({
       >
         <h2 id="proposal-summary" className="text-base font-semibold">
           Proposal {proposal.proposalId}
+          {proposal.title === null ? '' : ` — ${proposal.title}`}
         </h2>
+        {proposal.description === null ? null : (
+          <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>
+            {proposal.description}
+          </p>
+        )}
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+          <dt style={{ color: 'var(--muted)' }}>State</dt>
+          <dd>
+            {proposal.state}
+            {proposal.state === 'UNVERIFIED' ? (
+              <span className="ml-2 text-xs">(no lifecycle event and no captured chain read)</span>
+            ) : null}
+          </dd>
+          <dt style={{ color: 'var(--muted)' }}>Created at ledger</dt>
+          <dd>{proposal.createdLedger === null ? 'not recorded' : proposal.createdLedger}</dd>
+          <dt style={{ color: 'var(--muted)' }}>Vote window</dt>
+          <dd>
+            {proposal.voteStart === null || proposal.voteEnd === null
+              ? 'not recorded'
+              : `${proposal.voteStart} → ${proposal.voteEnd} (ledgers)`}
+          </dd>
           <dt style={{ color: 'var(--muted)' }}>Governor contract</dt>
           <dd>
             {governorContract === undefined ? (
@@ -180,6 +201,93 @@ export function ProposalPanel({
                     <span className="mt-1 block text-xs" style={{ color: 'var(--muted)' }}>
                       {call.risk.matchedRule}
                     </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section
+        aria-labelledby="proposal-tally"
+        className="rounded-lg border p-4"
+        style={{ borderColor: 'var(--line)' }}
+      >
+        <h2 id="proposal-tally" className="text-base font-semibold">
+          Tally
+        </h2>
+        {proposal.tally === null ? (
+          <p className="mt-2 text-sm">
+            No votes are indexed for this proposal, so there is no tally to show. Nothing is
+            displayed as zero on the strength of missing data.
+          </p>
+        ) : (
+          <>
+            <dl className="mt-3 grid grid-cols-3 gap-x-4 text-sm">
+              <div>
+                <dt style={{ color: 'var(--muted)' }}>For</dt>
+                <dd>{proposal.tally.for}</dd>
+              </div>
+              <div>
+                <dt style={{ color: 'var(--muted)' }}>Against</dt>
+                <dd>{proposal.tally.against}</dd>
+              </div>
+              <div>
+                <dt style={{ color: 'var(--muted)' }}>Abstain</dt>
+                <dd>{proposal.tally.abstain}</dd>
+              </div>
+            </dl>
+            <p className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
+              source: <code>{proposal.tally.source}</code> ·{' '}
+              {proposal.tally.verified
+                ? 'every contributing vote decoded as VERIFIED'
+                : 'at least one contributing vote did not decode as VERIFIED — the sums exclude it'}
+            </p>
+          </>
+        )}
+      </section>
+
+      <section
+        aria-labelledby="proposal-votes"
+        className="rounded-lg border p-4"
+        style={{ borderColor: 'var(--line)' }}
+      >
+        <h2 id="proposal-votes" className="text-base font-semibold">
+          Votes ({proposal.votes.length})
+        </h2>
+        {proposal.votes.length === 0 ? (
+          <p className="mt-2 text-sm">No vote events are indexed for this proposal.</p>
+        ) : (
+          <table className="mt-3 w-full text-left text-sm">
+            <caption className="sr-only">
+              Indexed votes with voter, support, weight, ledger and provenance
+            </caption>
+            <thead>
+              <tr style={{ color: 'var(--muted)' }}>
+                <th scope="col" className="py-1 pr-3 font-medium">Voter</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Support</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Weight</th>
+                <th scope="col" className="py-1 pr-3 font-medium">Ledger</th>
+                <th scope="col" className="py-1 font-medium">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {proposal.votes.map((vote, index) => (
+                <tr
+                  key={`${vote.txHash}:${vote.voter}:${index}`}
+                  className="border-t align-top"
+                  style={{ borderColor: 'var(--line)' }}
+                >
+                  <td className="py-1 pr-3">
+                    <code title={vote.voter}>{shortenHash(vote.voter)}</code>
+                  </td>
+                  <td className="py-1 pr-3">{vote.support}</td>
+                  <td className="py-1 pr-3">{vote.amount}</td>
+                  <td className="py-1 pr-3">{vote.ledger}</td>
+                  <td className="py-1">
+                    {vote.source}
+                    {vote.decoding === 'UNVERIFIED' ? ' · unverified decoding' : ''}
                   </td>
                 </tr>
               ))}

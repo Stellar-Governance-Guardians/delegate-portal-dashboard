@@ -14,7 +14,26 @@ const PROPOSAL: DecodedProposal = {
   governor: 'script3',
   proposalId: '7',
   proposer: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF',
+  title: 'Fund parser audit',
+  description: 'Pay the auditor',
+  state: 'UNVERIFIED',
+  createdLedger: 5_035_906,
+  voteStart: 100,
+  voteEnd: 200,
   decoding: 'VERIFIED',
+  tally: { against: '40', for: '100', abstain: '5', source: 'EVENT_SUM', verified: true },
+  votes: [
+    {
+      voter: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF',
+      support: 'FOR',
+      amount: '100',
+      ledger: 5_035_910,
+      txHash: '34dd7cef8df6234f381563fff88b27a1163557f344f39832ff0e9901711215e3',
+      source: 'live',
+      decoding: 'VERIFIED',
+    },
+  ],
+  riskFlags: [{ tier: 'LOW', matchedRule: 'no contextual rule fired', verified: false }],
   calls: [
     {
       contractId: TREASURY,
