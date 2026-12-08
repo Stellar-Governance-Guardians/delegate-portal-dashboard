@@ -25,8 +25,8 @@ test('status shows pins and an explicit indexer-unavailable reason', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Status');
   await expect(page.getByRole('heading', { name: /indexer data unavailable/i })).toBeVisible();
   await expect(page.getByText(/INDEXER_URL is not set/)).toBeVisible();
-  await expect(page.getByText('0.1.0-alpha.2')).toBeVisible();
-  await expect(page.getByText('65193e43642f55abd083e2283aa5ed3caee5839c40a74c7b3f30398ea3ec0629')).toBeVisible();
+  await expect(page.getByText('0.1.0-alpha.3')).toBeVisible();
+  await expect(page.getByText('1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7')).toBeVisible();
 });
 
 test('proposal review asks for the governor instead of assuming one', async ({ page }) => {
