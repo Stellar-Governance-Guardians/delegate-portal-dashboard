@@ -17,15 +17,16 @@
 
 > [!IMPORTANT]
 > **Read-only, and explicit about what is missing.** The app holds no wallet, no keys and no
-> secrets. Proposal review renders the indexer's projected calls and risk classifications;
-> delegate metrics and execution impact are not built and render explicit unavailable states
-> rather than sample data. A missing or broken indexer is an error state, never an empty table.
+> secrets. Proposal review renders the indexer's projected calls, risk classifications, vote
+> tally and votes; a delegate page renders the indexer's raw counts and published formula.
+> Execution impact is not built and renders an explicit unavailable state rather than sample
+> data. A missing or broken indexer is an error state, never an empty table.
 
 | | |
 |---|---|
 | What it is | Next.js 16 read-only dashboard for Soroban governance on Stellar |
-| Working routes | `/` (summary + health), `/simulate` (in-browser decode), `/status` (health, decoded events, pins), `/proposal/[id]?governor=<contract>` (projected calls + risk) |
-| Unavailable routes | `/delegates`, `/delegate/[address]` — explicit, not faked |
+| Working routes | `/` (summary + health), `/proposals`, `/proposal/[id]?governor=<contract>` (calls, risk, tally, votes), `/delegate/[address]` (raw counts + formula), `/simulate` (in-browser decode), `/status` (health, decoded events, pins) |
+| Unavailable routes | `/delegates` (the list page; per-address pages work) — explicit, not faked |
 | Data source | `governance-event-indexer` GraphQL via `INDEXER_URL`; unset or unreachable is an error state |
 | Pins | parser WASM `v0.1.0-alpha.2` and SDL `governance-v1`, hash-checked offline |
 | Tests | Vitest unit/component suites against the real pinned WASM, plus Playwright |
@@ -80,10 +81,14 @@ their parser-assigned risk. It requires the governor contract because the same
 numeric id exists on every governor — pass `?governor=<contract id>` or set
 `GOVERNOR_CONTRACT_ID`. A missing governor, an unreachable indexer and an
 unprojected proposal are three distinct, explicit states; none of them renders
-a sample proposal. `/delegates` and `/delegate/[address]` remain unavailable
-because the indexer's `delegateMetrics` resolver is not populated. The parser's
-event exports ship in the pinned `v0.1.0-alpha.2`; the indexer now projects
-`proposal_created`; votes, tallies and delegate metrics remain open.
+a sample proposal.
+
+`/proposals` lists the projected proposals with state and matched risk rules.
+`/delegate/[address]` renders the indexer's raw counts: votes cast, proposals
+eligible, the arithmetic ratio and the literal `unverified` delegated power
+(the votes contract's checkpoints are not indexed yet). `/delegates` remains an
+explicit unavailable state because the list query is not wired into this page
+yet.
 
 ## Run it
 
@@ -179,13 +184,16 @@ turning missing data into zeros.
   fixture comes from the fixture governor, which the pinned adapter does not
   claim, so a local replay produces no proposal rows. The page states that
   explicitly rather than falling back to raw events.
-- `/delegates` and `/delegate/[address]` render unavailable states. The
-  indexer's `delegateMetrics` and `executionImpact` resolvers return an explicit
-  "unavailable: decoded governance tables are not populated yet" error, so there
-  is no vote tally, delegate ratio or impact estimate to display yet.
-- Codegen of typed GraphQL operations is deferred until the indexer exposes the
-  full schema; today the two queries (`indexerHealth`, `events`) and their
-  response shapes are hand-written and strictly validated in `lib/graphql.ts`.
+- `/delegates` renders an unavailable state. Per-address pages work through
+  `delegateMetrics`; the list page does not issue the `delegates` query yet.
+- `executionImpact` is still an explicit unavailable error. No captured
+  simulation feeds it, so there is no impact estimate to display.
+- Delegate `delegatedPower` is the literal `unverified`: the votes contract's
+  checkpointed power is not projected, and a zero would be a false claim.
+- Codegen of typed GraphQL operations is deferred; the queries
+  (`indexerHealth`, `events`, `proposal`, `proposals`, `delegateMetrics`) and
+  their response shapes are hand-written and strictly validated in
+  `lib/graphql.ts`.
 - `/status` reads pins from the working tree (`parser.lock`, `schema.lock`) and
   shows them as build dependencies; it cannot prove what a *deployed* instance
   was built from.

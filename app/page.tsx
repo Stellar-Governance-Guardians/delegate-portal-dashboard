@@ -35,6 +35,10 @@ export default async function HomePage() {
             parser WASM. No indexer needed, no network call.
           </li>
           <li>
+            <Link href="/proposals">/proposals</Link> — the projected proposals with state and the
+            published risk rules that matched, each linking to its detail page.
+          </li>
+          <li>
             <Link href="/status">/status</Link> — indexer health, the decoded event list with its
             VERIFIED / unverified decoding badge and live-vs-fixture provenance, plus the schema and
             parser WASM pins, with the exact reason when something is unavailable.
@@ -48,13 +52,14 @@ export default async function HomePage() {
         </h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           <li>
-            <Link href="/proposal/1">/proposal/[id]</Link>, <Link href="/delegates">/delegates</Link>{' '}
-            and <Link href="/delegate/G">/delegate/[address]</Link> are explicit
-            &ldquo;unavailable&rdquo; stubs. The indexer&apos;s <code>proposal</code>,{' '}
-            <code>delegateMetrics</code> and <code>executionImpact</code> resolvers return an explicit
-            unavailable error because the decoded proposal, vote and delegate tables are not populated
-            yet. The indexer does persist decoded events, which <Link href="/status">/status</Link>{' '}
-            lists with their decoding status.
+            <Link href="/delegates">/delegates</Link> is an explicit &ldquo;unavailable&rdquo; stub:
+            the per-address pages work, but this list page does not issue the indexer&apos;s{' '}
+            <code>delegates</code> query yet.
+          </li>
+          <li>
+            Execution impact is not shown. The indexer&apos;s <code>executionImpact</code> resolver
+            returns an explicit unavailable error because no <code>simulateTransaction</code> response
+            has been captured, and an estimate without an observed ledger is not displayed.
           </li>
           <li>
             <code>/simulate</code> decodes one pasted base64 ScVal locally in the browser. It does not
