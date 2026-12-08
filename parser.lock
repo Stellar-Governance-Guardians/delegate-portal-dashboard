@@ -1,8 +1,8 @@
 {
-  "$comment": "Pin for the parser WASM package (interface contract, D1). The asset is the GitHub Release asset, vendored at vendor/<asset filename> so offline builds/tests never fetch the network; sha256(vendored) must equal this value (scripts/check-pins.mjs, PR gate). Corroborated by the parser's releases/parser-wasm.lock.json at the matching tag (v0.1.0-alpha.2).",
-  "version": "0.1.0-alpha.2",
-  "assetUrl": "https://github.com/Stellar-Governance-Guardians/soroban-governance-parser/releases/download/v0.1.0-alpha.2/sgg-parser-wasm-0.1.0-alpha.2.tgz",
-  "sha256": "65193e43642f55abd083e2283aa5ed3caee5839c40a74c7b3f30398ea3ec0629",
+  "$comment": "Pin for the parser WASM package (interface contract, D1). The asset is the GitHub Release asset, vendored at vendor/<asset filename> so offline builds/tests never fetch the network; sha256(vendored) must equal this value (scripts/check-pins.mjs, PR gate). Corroborated by the parser's releases/parser-wasm.lock.json at the matching tag (v0.1.0-alpha.3).",
+  "version": "0.1.0-alpha.3",
+  "assetUrl": "https://github.com/Stellar-Governance-Guardians/soroban-governance-parser/releases/download/v0.1.0-alpha.3/sgg-parser-wasm-0.1.0-alpha.3.tgz",
+  "sha256": "1869a44575d9448b24d2d3fd39c9d017219d936f866d9b28ad9e2636153c23b7",
   "exportsUsed": [
     "decode_scval_base64"
   ]

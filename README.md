@@ -28,7 +28,7 @@
 | Working routes | `/` (summary + health), `/proposals`, `/proposal/[id]?governor=<contract>` (calls, risk, tally, votes), `/delegate/[address]` (raw counts + formula), `/simulate` (in-browser decode), `/status` (health, decoded events, pins) |
 | Unavailable routes | `/delegates` (the list page; per-address pages work) — explicit, not faked |
 | Data source | `governance-event-indexer` GraphQL via `INDEXER_URL`; unset or unreachable is an error state |
-| Pins | parser WASM `v0.1.0-alpha.2` and SDL `governance-v1`, hash-checked offline |
+| Pins | parser WASM `v0.1.0-alpha.3` and SDL `governance-v1`, hash-checked offline |
 | Tests | Vitest unit/component suites against the real pinned WASM, plus Playwright |
 | Documentation | <https://stellar-governance-guardians.github.io/soroban-governance-parser/> |
 | Suite | [parser](https://github.com/Stellar-Governance-Guardians/soroban-governance-parser) → [indexer](https://github.com/Stellar-Governance-Guardians/governance-event-indexer) → [dashboard](https://github.com/Stellar-Governance-Guardians/delegate-portal-dashboard) |
@@ -141,7 +141,7 @@ secrets via gitleaks).
 | Artifact | Pin | Verified by |
 |---|---|---|
 | GraphQL SDL `governance-v1` | `schema.lock` — parser commit `ba3bf1a3…`, sha256 `cfbd85a8…` | `npm run check:pins` |
-| Parser WASM `v0.1.0-alpha.2` | `parser.lock` — GitHub Release asset, sha256 `65193e43…` | `npm run check:pins`, `scripts/unpack-wasm.mjs` |
+| Parser WASM `v0.1.0-alpha.3` | `parser.lock` — GitHub Release asset, sha256 `1869a445…` | `npm run check:pins`, `scripts/unpack-wasm.mjs` |
 
 Committed cross-repo references are content pins only. Nothing in `app/`,
 `components/` or `lib/` reads a sibling repository by relative path.
